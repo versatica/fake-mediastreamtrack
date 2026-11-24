@@ -28,9 +28,9 @@ const track = new FakeMediaStreamTrack({ kind: 'audio' });
 track.enabled = false;
 
 console.log(
-	'track.readyState: %o, track.enabled: %o',
-	track.readyState,
-	track.enabled
+  'track.readyState: %o, track.enabled: %o',
+  track.readyState,
+  track.enabled
 );
 // => track.readyState: "live", track.enabled: false
 
@@ -58,19 +58,19 @@ The `FakeMediaStreamTrack` class constructor requires an object with settings as
 
 ```ts
 type FakeMediaStreamTrackOptions<
-	FakeMediaStreamTrackAppData extends AppData = AppData,
+  FakeMediaStreamTrackAppData extends AppData = AppData,
 > = {
-	kind: string;
-	id?: string;
-	label?: string;
-	contentHint?: string;
-	enabled?: boolean;
-	muted?: boolean;
-	readyState?: MediaStreamTrackState;
-	capabilities?: MediaTrackCapabilities;
-	constraints?: MediaTrackConstraints;
-	settings?: MediaTrackSettings;
-	data?: FakeMediaStreamTrackAppData;
+  kind: string;
+  id?: string;
+  label?: string;
+  contentHint?: string;
+  enabled?: boolean;
+  muted?: boolean;
+  readyState?: MediaStreamTrackState;
+  capabilities?: MediaTrackCapabilities;
+  constraints?: MediaTrackConstraints;
+  settings?: MediaTrackSettings;
+  data?: FakeMediaStreamTrackAppData;
 };
 ```
 
@@ -78,10 +78,10 @@ type FakeMediaStreamTrackOptions<
 - `data` is an object with custom application data and it can be typed by setting a type argument when declaring a `FakeMediaStreamTrack` variable:
   ```ts
   const videoTrack: FakeMediaStreamTrack<{ foo: number }> =
-  	new FakeMediaStreamTrack({
-  		kind: 'video',
-  		data: { foo: 123 },
-  	});
+    new FakeMediaStreamTrack({
+      kind: 'video',
+      data: { foo: 123 },
+    });
   ```
 - Other parameters such as `enabled`, `muted`, `readyState`, etc. affect the initial state of the track.
 - `capabilities`, `constraints` and `settings` parameters provide the track with values that can be later retrieved by using the corresponding standard methods such as `getCapabilities()`, `getConstraints()` and `getSettings()`.
@@ -94,8 +94,8 @@ type FakeMediaStreamTrackOptions<
 - `track.clone()` creates a cloned track with a random `id` (unless given in method parameters) and cloned state. `data` can also be given as a parameter in case we don't want to clone the `data` of the original track. The signature of the method also accepts a TypeScript argument defining the type of the `data` parameter:
   ```ts
   const clonedTrack = track.clone<{ lalala: string }>({
-  	id: '4a552a2c-8568-4d01-906f-6800770846c3',
-  	data: { lalala: 'foobar' },
+    id: '4a552a2c-8568-4d01-906f-6800770846c3',
+    data: { lalala: 'foobar' },
   });
   ```
 - `track.remoteStop()` simulates a remotely triggered stop. It fires a custom "stopped" event and the standard "ended" event (if the track was not already stopped).
@@ -110,11 +110,11 @@ const track = new FakeMediaStreamTrack({ kind: 'video' });
 track.onended = () => console.log('track ended');
 
 track.addEventListener('stopped', () => {
-	console.log('track stopped');
+  console.log('track stopped');
 });
 
 track.addEventListener('enabledchange', () => {
-	console.log('track.enabled changed to %s', track.enabled);
+  console.log('track.enabled changed to %s', track.enabled);
 });
 
 track.enabled = false;
