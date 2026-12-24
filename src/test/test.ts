@@ -1,5 +1,7 @@
-import { FakeMediaStreamTrack } from '../';
-import { FakeEvent } from '../fakeEvents/FakeEvent';
+import { jest } from '@jest/globals';
+import { FakeMediaStreamTrack } from '../index.js';
+import { FakeEvent } from '../fakeEvents/FakeEvent.js';
+import { FakeEventTarget } from '../fakeEvents/FakeEventTarget.js';
 
 const UuidV4Regex =
 	/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -112,7 +114,9 @@ describe('FakeMediaStreamTrack', () => {
 
 	describe('events', () => {
 		let track: FakeMediaStreamTrack;
-		let dispatchEventSpy: jest.SpyInstance<boolean, [event: FakeEvent]>;
+		let dispatchEventSpy: jest.SpiedFunction<
+			FakeMediaStreamTrack['dispatchEvent']
+		>;
 
 		beforeEach(() => {
 			track = new FakeMediaStreamTrack({
@@ -308,5 +312,39 @@ describe('FakeMediaStreamTrack', () => {
 				expect.objectContaining({ type: 'unmute' })
 			);
 		});
+	});
+});
+
+describe('FakeEventTarget', () => {
+	class ObjectListener {
+		numEvents = 0;
+
+		handleEvent(): void {
+			this.numEvents++;
+		}
+	}
+
+	test('handleEvent() in object listener is called with the object as this', () => {
+		const target = new FakeEventTarget();
+		const listener = new ObjectListener();
+
+		target.addEventListener('foo', listener);
+		target.dispatchEvent(new FakeEvent('foo'));
+
+		expect(listener.numEvents).toBe(1);
+	});
+
+	test('removing an object listener does not remove others of the same class', () => {
+		const target = new FakeEventTarget();
+		const listener1 = new ObjectListener();
+		const listener2 = new ObjectListener();
+
+		target.addEventListener('foo', listener1);
+		target.addEventListener('foo', listener2);
+		target.removeEventListener('foo', listener1);
+		target.dispatchEvent(new FakeEvent('foo'));
+
+		expect(listener1.numEvents).toBe(0);
+		expect(listener2.numEvents).toBe(1);
 	});
 });
