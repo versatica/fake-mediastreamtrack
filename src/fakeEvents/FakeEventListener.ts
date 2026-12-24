@@ -1,12 +1,16 @@
-import { FakeEvent } from './FakeEvent';
+import { FakeEvent } from './FakeEvent.js';
 
 export type FakeEventListenerOrEventListenerObject =
 	FakeEventListener | FakeEventListenerObject;
 
-export interface FakeEventListener {
-	(evt: FakeEvent): void;
-}
+/**
+ * @knipignore
+ */
+export type FakeEventListener = (evt: FakeEvent) => void;
 
+/**
+ * @knipignore
+ */
 export interface FakeEventListenerObject {
 	handleEvent(object: FakeEvent): void;
 }

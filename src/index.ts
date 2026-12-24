@@ -1,15 +1,13 @@
 import { v4 as uuidv4 } from '@lukeed/uuid';
-import { FakeEventTarget } from './fakeEvents/FakeEventTarget';
-import {
+import { FakeEventTarget } from './fakeEvents/FakeEventTarget.js';
+import type {
 	FakeAddEventListenerOptions,
 	FakeEventListenerOptions,
-} from './fakeEvents/FakeEventListener';
-import { FakeEvent } from './fakeEvents/FakeEvent';
-import { clone } from './utils';
+} from './fakeEvents/FakeEventListener.js';
+import { FakeEvent } from './fakeEvents/FakeEvent.js';
+import { clone } from './utils.js';
 
-export type AppData = {
-	[key: string]: unknown;
-};
+export type AppData = Record<string, unknown>;
 
 export type FakeMediaStreamTrackOptions<
 	FakeMediaStreamTrackAppData extends AppData = AppData,

@@ -2,7 +2,7 @@
 
 [![][github-actions-shield-fake-mediastreamtrack]][github-actions-fake-mediastreamtrack]
 
-Fake W3C [MediaStreamTrack](https://www.w3.org/TR/mediacapture-streams/#mediastreamtrack) implementation. Suitable for for Node.js or testing.
+Fake W3C [MediaStreamTrack](https://www.w3.org/TR/mediacapture-streams/#mediastreamtrack) implementation. Suitable for Node.js or testing.
 
 This library is intended for Node.js applications or libraries that depend on the `MediaStreamTrack` objects. The exposed `FakeMediaStreamTrack` class does not internally manage any audio/video source.
 
@@ -17,11 +17,7 @@ npm install fake-mediastreamtrack
 ## Usage
 
 ```ts
-// Using EMS
 import { FakeMediaStreamTrack } from 'fake-mediastreamtrack';
-
-// Using CommonJS
-const { FakeMediaStreamTrack } = require('fake-mediastreamtrack');
 
 const track = new FakeMediaStreamTrack({ kind: 'audio' });
 
@@ -138,5 +134,5 @@ track.remoteStop();
 
 ISC
 
-[github-actions-shield-fake-mediastreamtrack]: https://github.com/ibc/fake-mediastreamtrack/actions/workflows/fake-mediastreamtrack.yaml/badge.svg?branch=master
-[github-actions-fake-mediastreamtrack]: https://github.com/ibc/fake-mediastreamtrack/actions/workflows/fake-mediastreamtrack.yaml?query=branch%3Amaster
+[github-actions-shield-fake-mediastreamtrack]: https://github.com/versatica/fake-mediastreamtrack/actions/workflows/fake-mediastreamtrack.yaml/badge.svg?branch=master
+[github-actions-fake-mediastreamtrack]: https://github.com/versatica/fake-mediastreamtrack/actions/workflows/fake-mediastreamtrack.yaml?query=branch%3Amaster
