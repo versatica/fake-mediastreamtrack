@@ -1,6 +1,6 @@
 {
 	"name": "fake-mediastreamtrack",
-	"version": "2.2.1",
+	"version": "2.3.0",
 	"description": "Fake W3C MediaStreamTrack implementation",
 	"author": "Iñaki Baz Castillo <ibc@aliax.net> (https://inakibaz.me)",
 	"license": "ISC",
