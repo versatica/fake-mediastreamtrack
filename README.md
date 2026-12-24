@@ -1,6 +1,8 @@
 # fake-mediastreamtrack
 
+[![][npm-shield-fake-mediastreamtrack]][npm-fake-mediastreamtrack]
 [![][github-actions-shield-fake-mediastreamtrack]][github-actions-fake-mediastreamtrack]
+[![][github-actions-shield-fake-mediastreamtrack-npm-publish]][github-actions-fake-mediastreamtrack-npm-publish]
 
 Fake W3C [MediaStreamTrack](https://www.w3.org/TR/mediacapture-streams/#mediastreamtrack) implementation. Suitable for Node.js or testing.
 
@@ -134,5 +136,9 @@ track.remoteStop();
 
 ISC
 
+[npm-shield-fake-mediastreamtrack]: https://img.shields.io/npm/v/fake-mediastreamtrack.svg
+[npm-fake-mediastreamtrack]: https://npmjs.org/package/fake-mediastreamtrack
 [github-actions-shield-fake-mediastreamtrack]: https://github.com/versatica/fake-mediastreamtrack/actions/workflows/fake-mediastreamtrack.yaml/badge.svg?branch=master
 [github-actions-fake-mediastreamtrack]: https://github.com/versatica/fake-mediastreamtrack/actions/workflows/fake-mediastreamtrack.yaml?query=branch%3Amaster
+[github-actions-shield-fake-mediastreamtrack-npm-publish]: https://github.com/versatica/fake-mediastreamtrack/actions/workflows/fake-mediastreamtrack-npm-publish.yaml/badge.svg
+[github-actions-fake-mediastreamtrack-npm-publish]: https://github.com/versatica/fake-mediastreamtrack/actions/workflows/fake-mediastreamtrack-npm-publish.yaml
